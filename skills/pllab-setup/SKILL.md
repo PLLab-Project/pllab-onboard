@@ -93,7 +93,8 @@ New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
 
 ```markdown
 <!-- pllab-onboard -->
-## pllab 서버
+## PLLab 랩 서버 (ssh pllab, *.pl-official.site)
+- 웹 배포, 공개 주소, DB, `ssh pllab`에서 하는 작업, 서버에 무언가 올려 달라는 요청에는 이 블록을 따른다.
 - `ssh pllab`은 PLLab 랩실 공용 서버다. VPN 없이 Cloudflare Tunnel과 GitHub SSH 키로 접속한다. 다른 랩원과 운영 중인 서비스가 있다.
 - 서버 규칙의 원본은 `/srv/pllab/docs/`다. 서버에서 무언가를 바꾸기 전에 `ssh pllab cat /srv/pllab/docs/README.md`로 다시 읽고, 관련 `services/`·`runbooks/` 문서를 따른다. 이 문서가 에이전트의 기본 습관보다 우선한다.
 - 웹 서비스 공개 주소는 `<이름>.pl-official.site`이고 서버에서 `sudo pllab-hostname add`로 붙인다. 절차는 `runbooks/deploy-web.md`에 있다.
