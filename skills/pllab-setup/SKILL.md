@@ -64,7 +64,32 @@ GitHub 아이디를 바꾼 적이 있는 사용자는 서버 계정 이름이 �
    - 자격증명 취급
    - `<이름>.pl-official.site` 주소를 만드는 방법
    - 새 서비스는 `services/<서비스>.md` 문서를 함께 쓴다는 점
-3. 사용자에게 묻고, 동의하면 사용자의 전역 에이전트 지침에 아래 블록을 추가한다. Claude Code는 `~/.claude/CLAUDE.md`, Codex는 `~/.codex/AGENTS.md`다. 같은 표시 줄이 이미 있으면 그 블록을 아래 내용으로 바꾼다. 규칙 내용을 복사해 넣지 않는다. 원본은 서버 문서 하나다.
+3. 사용자에게 묻고, 동의하면 사용자의 전역 에이전트 지침에 아래 블록을 추가한다. 규칙 내용을 복사해 넣지 않는다. 원본은 서버 문서 하나다.
+
+### 전역 지침 파일 위치와 쓰는 방법
+
+사용자 PC에 설치된 에이전트의 파일에만 쓴다. 설정 폴더(`.claude`, `.codex`, `.gemini`)가 있거나 명령(`claude`, `codex`, `gemini`)이 있으면 설치된 것으로 본다. 지금 이 스킬을 실행하는 에이전트는 설치된 것이다.
+
+| 에이전트 | macOS·Linux | Windows |
+| --- | --- | --- |
+| Claude Code | `~/.claude/CLAUDE.md` | `%USERPROFILE%\.claude\CLAUDE.md` (PowerShell: `$HOME\.claude\CLAUDE.md`) |
+| Codex | `$CODEX_HOME/AGENTS.md`, 없으면 `~/.codex/AGENTS.md` | `$env:CODEX_HOME\AGENTS.md`, 없으면 `$HOME\.codex\AGENTS.md` |
+| Gemini CLI·Antigravity | `~/.gemini/GEMINI.md` | `$HOME\.gemini\GEMINI.md` |
+
+- WSL이나 Git Bash 안에서 실행 중이어도 Windows용 에이전트의 파일은 Windows 홈(`C:\Users\<이름>`, WSL에서는 `/mnt/c/Users/<이름>`)에 있다. 리눅스 홈에 쓰지 않는다.
+- 파일이나 폴더가 없으면 만든다. 파일이 있으면 기존 내용을 그대로 두고, `<!-- pllab-onboard -->`부터 `<!-- /pllab-onboard -->`까지만 새 블록으로 바꾼다. 표시 줄이 없으면 파일 끝에 빈 줄 하나를 두고 붙인다.
+- 인코딩은 BOM 없는 UTF-8이다. Windows PowerShell에서는 `>`, `Out-File`, `Set-Content`, `Add-Content`를 쓰지 않는다. 이 명령들은 PowerShell 5.1에서 UTF-16이나 시스템 기본 인코딩으로 써서 한글과 기존 내용을 깨뜨린다. 다음처럼 읽고 쓴다.
+
+```powershell
+$path = "$HOME\.claude\CLAUDE.md"
+$utf8 = New-Object Text.UTF8Encoding $false
+$old = if (Test-Path $path) { [IO.File]::ReadAllText($path, $utf8) } else { '' }
+# $old에서 표시 줄 사이를 바꾸거나 끝에 블록을 붙인 결과를 $new에 만든다
+New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
+[IO.File]::WriteAllText($path, $new, $utf8)
+```
+
+- 쓴 뒤 파일을 다시 읽어 블록이 한 번만 있고, 한글이 깨지지 않았고, 블록 밖의 기존 내용이 그대로인지 확인한다. 어느 파일에 썼는지 사용자에게 알린다.
 
 ```markdown
 <!-- pllab-onboard -->
