@@ -72,6 +72,7 @@ GitHub 아이디를 바꾼 적이 있는 사용자는 서버 계정 이름이 �
 - `ssh pllab`은 PLLab 랩실 공용 서버다. VPN 없이 Cloudflare Tunnel과 GitHub SSH 키로 접속한다. 다른 랩원과 운영 중인 서비스가 있다.
 - 서버 규칙의 원본은 `/srv/pllab/docs/`다. 서버에서 무언가를 바꾸기 전에 `ssh pllab cat /srv/pllab/docs/README.md`로 다시 읽고, 관련 `services/`·`runbooks/` 문서를 따른다. 이 문서가 에이전트의 기본 습관보다 우선한다.
 - 웹 서비스 공개 주소는 `<이름>.pl-official.site`이고 서버에서 `sudo pllab-hostname add`로 붙인다. 절차는 `runbooks/deploy-web.md`에 있다.
+- DB는 컨테이너를 따로 띄우지 않고 서버에서 `sudo pllab-db create <서비스>`로 공용 MySQL(또는 `--postgres`)에 만든다. 접속 정보는 서비스 `.env`에 들어가고 매일 백업된다. 절차는 `runbooks/database.md`에 있다.
 - 새 서비스를 올리면 `services/<서비스>.md`를 쓰고 README 목록에 추가한다. 서버 상태가 문서와 다르면 사용자에게 알리고 문서를 고친다.
 - 접속이 안 되면 https://github.com/PLLab-Project/pllab-onboard 의 pllab-setup 스킬을 다시 실행한다.
 <!-- /pllab-onboard -->
