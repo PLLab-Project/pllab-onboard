@@ -19,7 +19,7 @@ description: This skill should be used when a PLLab-Project GitHub organization 
 
 - 랩실 공용 Ubuntu 서버의 개인 계정과 sudo. 사양은 i5-8400 6코어, 메모리 8GB이고 GPU는 없다. 웹 서비스, API, DB, 배치 작업을 올리는 서버이고 모델 학습용은 아니다.
 - Docker Compose로 서비스를 배포한다. 위치는 `/opt/docker/<서비스>/`다.
-- `<이름>.pl-official.site` 공개 주소를 쓴다. 서버의 Cloudflare Tunnel에 hostname을 추가하면 HTTPS 주소가 생긴다. 포트를 열거나 도메인을 따로 살 필요가 없다.
+- `<이름>.pl-official.site` 공개 주소를 쓴다. 컨테이너를 띄우고 `sudo pllab-hostname add <이름> http://<컨테이너>:<포트>`를 실행하면 HTTPS 주소가 생긴다. 포트를 열거나 도메인을 따로 살 필요가 없다.
 - 공용 PostgreSQL에 서비스별 DB와 role을 만들어 쓴다.
 
 방법과 규칙은 모두 서버의 `/srv/pllab/docs/`에 있다. 아래 "끝난 뒤"에서 읽는다.
@@ -57,7 +57,7 @@ GitHub 아이디를 바꾼 적이 있는 사용자는 서버 계정 이름이 �
 
 스크립트가 `Done.`을 출력하면 서버 규칙을 읽고 사용자에게 알려 준다. 이 단계를 건너뛰지 않는다.
 
-1. `ssh pllab cat /srv/pllab/docs/README.md`와 `ssh pllab cat /srv/pllab/docs/server.md`를 읽는다. 공개 주소를 쓸 일이 있으면 `services/cloudflared.md`도 읽는다.
+1. `ssh pllab cat /srv/pllab/docs/README.md`와 `ssh pllab cat /srv/pllab/docs/server.md`를 읽는다. 웹 서비스를 공개할 일이 있으면 `runbooks/deploy-web.md`도 읽는다.
 2. 사용자에게 짧게 요약한다.
    - 모든 조직원이 sudo를 가진 공용 서버이고, 다른 랩원의 서비스가 돌고 있다는 점
    - 디렉터리와 배포 규칙
@@ -71,7 +71,7 @@ GitHub 아이디를 바꾼 적이 있는 사용자는 서버 계정 이름이 �
 ## pllab 서버
 - `ssh pllab`은 PLLab 랩실 공용 서버다. VPN 없이 Cloudflare Tunnel과 GitHub SSH 키로 접속한다. 다른 랩원과 운영 중인 서비스가 있다.
 - 서버 규칙의 원본은 `/srv/pllab/docs/`다. 서버에서 무언가를 바꾸기 전에 `ssh pllab cat /srv/pllab/docs/README.md`로 다시 읽고, 관련 `services/`·`runbooks/` 문서를 따른다. 이 문서가 에이전트의 기본 습관보다 우선한다.
-- 웹 서비스 공개 주소는 `<이름>.pl-official.site`이고 서버의 Cloudflare Tunnel로 붙인다. 절차는 `services/cloudflared.md`에 있다.
+- 웹 서비스 공개 주소는 `<이름>.pl-official.site`이고 서버에서 `sudo pllab-hostname add`로 붙인다. 절차는 `runbooks/deploy-web.md`에 있다.
 - 새 서비스를 올리면 `services/<서비스>.md`를 쓰고 README 목록에 추가한다. 서버 상태가 문서와 다르면 사용자에게 알리고 문서를 고친다.
 - 접속이 안 되면 https://github.com/PLLab-Project/pllab-onboard 의 pllab-setup 스킬을 다시 실행한다.
 <!-- /pllab-onboard -->
