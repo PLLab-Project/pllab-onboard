@@ -20,7 +20,7 @@ description: This skill should be used when a PLLab-Project GitHub organization 
 - 랩실 공용 Ubuntu 서버의 개인 계정과 sudo. 사양은 i5-8400 6코어, 메모리 8GB이고 GPU는 없다. 웹 서비스, API, DB, 배치 작업을 올리는 서버이고 모델 학습용은 아니다.
 - Docker Compose로 서비스를 배포한다. 위치는 `/opt/docker/<서비스>/`다.
 - `<이름>.pl-official.site` 공개 주소를 쓴다. 컨테이너를 띄우고 `sudo pllab-hostname add <이름> http://<컨테이너>:<포트>`를 실행하면 HTTPS 주소가 생긴다. 포트를 열거나 도메인을 따로 살 필요가 없다.
-- 공용 PostgreSQL에 서비스별 DB와 role을 만들어 쓴다.
+- `sudo pllab-db create <서비스>`로 공용 MySQL(또는 PostgreSQL)에 서비스별 DB를 만든다. 접속 정보는 `.env`에 들어가고 매일 백업된다.
 
 방법과 규칙은 모두 서버의 `/srv/pllab/docs/`에 있다. 아래 "끝난 뒤"에서 읽는다.
 
@@ -57,7 +57,7 @@ GitHub 아이디를 바꾼 적이 있는 사용자는 서버 계정 이름이 �
 
 스크립트가 `Done.`을 출력하면 서버 규칙을 읽고 사용자에게 알려 준다. 이 단계를 건너뛰지 않는다.
 
-1. `ssh pllab cat /srv/pllab/docs/README.md`와 `ssh pllab cat /srv/pllab/docs/server.md`를 읽는다. 웹 서비스를 공개할 일이 있으면 `runbooks/deploy-web.md`도 읽는다.
+1. `ssh pllab cat /srv/pllab/docs/README.md`와 `ssh pllab cat /srv/pllab/docs/server.md`를 읽는다. 웹 서비스를 공개할 일이 있으면 `runbooks/deploy-web.md`, DB를 쓸 일이 있으면 `runbooks/database.md`도 읽는다.
 2. 사용자에게 짧게 요약한다.
    - 모든 조직원이 sudo를 가진 공용 서버이고, 다른 랩원의 서비스가 돌고 있다는 점
    - 디렉터리와 배포 규칙
